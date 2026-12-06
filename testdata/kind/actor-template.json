@@ -1,0 +1,212 @@
+{
+  "actorTemplates": [
+    {
+      "containers": [
+        {
+          "env": [
+            {
+              "name": "TASK",
+              "value": "scrubbed"
+            },
+            {
+              "name": "INTERVAL_SECONDS",
+              "value": "scrubbed"
+            },
+            {
+              "name": "ANTHROPIC_API_KEY",
+              "value": "scrubbed"
+            },
+            {
+              "name": "NODE_EXTRA_CA_CERTS",
+              "value": "scrubbed"
+            },
+            {
+              "name": "SSL_CERT_FILE",
+              "value": "scrubbed"
+            },
+            {
+              "name": "ACTOR_NAME_FILE",
+              "value": "scrubbed"
+            }
+          ],
+          "image": "localhost:5001/opencode-agent@sha256:9d760fb32ec3d4648a5a91fc5cf2a46d99c0bca20934c7393ba3bcb1ec568d04",
+          "name": "opencode",
+          "volumeMounts": [
+            {
+              "mountPath": "/run/ate/system-info",
+              "name": "system-info"
+            }
+          ],
+          "wakeupProbe": {
+            "httpGet": {
+              "path": "/",
+              "port": 4097
+            },
+            "timeoutSeconds": 30
+          }
+        }
+      ],
+      "metadata": {
+        "atespace": "opencode-agents",
+        "createTime": "2026-12-04T17:54:29.613154960Z",
+        "name": "opencode-agent",
+        "uid": "dc5a6c10-317e-4842-88b2-9516280eed1c",
+        "updateTime": "2026-12-04T17:54:36.304702864Z",
+        "version": "3"
+      },
+      "resources": {
+        "limits": {
+          "cpuMillicores": "1000",
+          "memoryBytes": "2147483648"
+        }
+      },
+      "snapshotConfig": {
+        "goldenSnapshotConfig": {
+          "mode": "GOLDEN_SNAPSHOT_MODE_ENABLED"
+        },
+        "preferredFidelity": "SNAPSHOT_FIDELITY_MEMORY"
+      },
+      "status": {
+        "goldenSnapshotStatus": {
+          "goldenTag": {
+            "atespace": "opencode-agents",
+            "name": "dc5a6c10-317e-4842-88b2-9516280eed1c"
+          },
+          "snapshotTime": "2026-12-04T17:54:35.687798022Z"
+        }
+      },
+      "volumes": [
+        {
+          "name": "system-info",
+          "systemInfo": {
+            "dataSources": [
+              {
+                "trustBundle": {
+                  "names": [
+                    "egress-mitm.ate.dev",
+                    "system-roots.ate.dev"
+                  ],
+                  "path": "trust-bundle.pem"
+                }
+              },
+              {
+                "actorMetadata": {
+                  "items": [
+                    {
+                      "field": "ACTOR_METADATA_FIELD_NAME",
+                      "path": "actor-name"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "workerSelector": {
+        "matchLabels": {
+          "pool": "opencode-workers"
+        }
+      }
+    },
+    {
+      "containers": [
+        {
+          "command": [
+            "opencode",
+            "serve",
+            "--hostname",
+            "0.0.0.0",
+            "--port",
+            "4096"
+          ],
+          "env": [
+            {
+              "name": "OPENCODE_SERVER_PASSWORD",
+              "value": "scrubbed"
+            },
+            {
+              "name": "ANTHROPIC_API_KEY",
+              "value": "scrubbed"
+            },
+            {
+              "name": "NODE_EXTRA_CA_CERTS",
+              "value": "scrubbed"
+            },
+            {
+              "name": "SSL_CERT_FILE",
+              "value": "scrubbed"
+            }
+          ],
+          "image": "localhost:5001/opencode-agent@sha256:9d760fb32ec3d4648a5a91fc5cf2a46d99c0bca20934c7393ba3bcb1ec568d04",
+          "name": "opencode",
+          "volumeMounts": [
+            {
+              "mountPath": "/run/ate/system-info",
+              "name": "system-info"
+            }
+          ],
+          "wakeupProbe": {
+            "httpGet": {
+              "path": "/",
+              "port": 4096
+            },
+            "timeoutSeconds": 30
+          }
+        }
+      ],
+      "metadata": {
+        "atespace": "opencode-agents",
+        "createTime": "2026-12-04T18:16:51.564624429Z",
+        "name": "opencode-server",
+        "uid": "0fbd164b-48e4-4e36-96a6-ec4b69e9e040",
+        "updateTime": "2026-12-04T18:16:53.756404025Z",
+        "version": "3"
+      },
+      "resources": {
+        "limits": {
+          "cpuMillicores": "1000",
+          "memoryBytes": "2147483648"
+        }
+      },
+      "snapshotConfig": {
+        "goldenSnapshotConfig": {
+          "mode": "GOLDEN_SNAPSHOT_MODE_ENABLED"
+        },
+        "preferredFidelity": "SNAPSHOT_FIDELITY_MEMORY"
+      },
+      "status": {
+        "goldenSnapshotStatus": {
+          "goldenTag": {
+            "atespace": "opencode-agents",
+            "name": "0fbd164b-48e4-4e36-96a6-ec4b69e9e040"
+          },
+          "snapshotTime": "2026-12-04T18:16:53.209387962Z"
+        }
+      },
+      "volumes": [
+        {
+          "name": "system-info",
+          "systemInfo": {
+            "dataSources": [
+              {
+                "trustBundle": {
+                  "names": [
+                    "egress-mitm.ate.dev",
+                    "system-roots.ate.dev"
+                  ],
+                  "path": "trust-bundle.pem"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "workerSelector": {
+        "matchLabels": {
+          "pool": "opencode-workers"
+        }
+      }
+    }
+  ]
+}

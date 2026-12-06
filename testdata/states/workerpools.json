@@ -1,0 +1,63 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "ate.dev/v1",
+      "kind": "WorkerPool",
+      "metadata": {"name": "unresolved", "namespace": "opencode-agents", "uid": "f0000000-0000-0000-0000-000000000001", "creationTimestamp": "2026-12-04T17:00:00Z"},
+      "spec": {"replicas": 2, "workerImage": "ateworker:test", "sandboxClasses": [{"name": "microvm", "configRef": {"name": "missing"}}]},
+      "status": {
+        "replicas": 2, "readyReplicas": 2,
+        "sandboxClasses": [{
+          "name": "microvm",
+          "conditions": [{"type": "Resolved", "status": "False", "reason": "SandboxConfigNotFound", "message": "SandboxConfig \"missing\" not found", "lastTransitionTime": "2026-12-04T17:00:00Z"}]
+        }]
+      }
+    },
+    {
+      "apiVersion": "ate.dev/v1",
+      "kind": "WorkerPool",
+      "metadata": {"name": "scaled-down", "namespace": "opencode-agents", "uid": "f0000000-0000-0000-0000-000000000002", "creationTimestamp": "2026-12-04T17:00:00Z"},
+      "spec": {"replicas": 0, "workerImage": "ateworker:test", "sandboxClasses": [{"name": "gvisor"}]},
+      "status": {
+        "sandboxClasses": [{
+          "name": "gvisor", "configRef": {"name": "gvisor-default"},
+          "conditions": [{"type": "Resolved", "status": "True", "reason": "Resolved", "message": "resolved", "lastTransitionTime": "2026-12-04T17:00:00Z"}]
+        }]
+      }
+    },
+    {
+      "apiVersion": "ate.dev/v1",
+      "kind": "WorkerPool",
+      "metadata": {"name": "rolling", "namespace": "other-space", "uid": "f0000000-0000-0000-0000-000000000003", "creationTimestamp": "2026-12-05T17:58:00Z"},
+      "spec": {"replicas": 2, "workerImage": "ateworker:test", "sandboxClasses": [{"name": "gvisor"}]},
+      "status": {
+        "replicas": 2, "readyReplicas": 1,
+        "sandboxClasses": [{
+          "name": "gvisor", "configRef": {"name": "gvisor-default"},
+          "conditions": [{"type": "Resolved", "status": "True", "reason": "Resolved", "message": "resolved", "lastTransitionTime": "2026-12-05T17:58:00Z"}]
+        }]
+      }
+    },
+    {
+      "apiVersion": "ate.dev/v1",
+      "kind": "WorkerPool",
+      "metadata": {"name": "new", "namespace": "other-space", "uid": "f0000000-0000-0000-0000-000000000004", "creationTimestamp": "2026-12-05T17:59:30Z"},
+      "spec": {"replicas": 1, "workerImage": "ateworker:test", "sandboxClasses": [{"name": "gvisor"}]}
+    },
+    {
+      "apiVersion": "ate.dev/v1",
+      "kind": "WorkerPool",
+      "metadata": {"name": "leaving", "namespace": "other-space", "uid": "f0000000-0000-0000-0000-000000000005", "creationTimestamp": "2026-12-04T17:00:00Z", "deletionTimestamp": "2026-12-05T17:59:00Z", "finalizers": ["ate.dev/workerpool"]},
+      "spec": {"replicas": 2, "workerImage": "ateworker:test", "sandboxClasses": [{"name": "microvm"}]},
+      "status": {
+        "replicas": 2, "readyReplicas": 2,
+        "sandboxClasses": [{
+          "name": "microvm",
+          "conditions": [{"type": "Resolved", "status": "False", "reason": "SandboxConfigDeleting", "message": "deleting", "lastTransitionTime": "2026-12-04T17:00:00Z"}]
+        }]
+      }
+    }
+  ]
+}

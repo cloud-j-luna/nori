@@ -1,0 +1,64 @@
+version: 2
+
+project_name: nori
+
+git:
+  ignore_tags:
+    - "*-*"
+
+builds:
+  - id: nori
+    binary: nori
+    env:
+      - CGO_ENABLED=0
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w
+    goos: [linux, darwin, windows]
+    goarch: [amd64, arm64]
+    mod_timestamp: "{{ .CommitTimestamp }}"
+
+archives:
+  - id: nori
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    formats: [tar.gz]
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    files:
+      - LICENSE
+      - README.md
+
+checksum:
+  name_template: checksums.txt
+
+sboms:
+  - artifacts: archive
+
+changelog:
+  use: github-native
+
+release:
+  github:
+    owner: cloud-j-luna
+    name: nori
+  draft: true
+  replace_existing_draft: true
+  prerelease: auto
+
+homebrew_casks:
+  - name: nori
+    repository:
+      owner: cloud-j-luna
+      name: homebrew-tap
+    directory: Casks
+    homepage: https://github.com/cloud-j-luna/nori
+    description: A terminal UI for Agent Substrate
+    skip_upload: true
+    hooks:
+      post:
+        install_steps: |
+          on_macos do
+            run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/nori"]
+          end

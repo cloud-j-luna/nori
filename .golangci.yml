@@ -1,0 +1,36 @@
+version: "2"
+linters:
+  default: standard
+  enable:
+    - depguard
+    - errorlint
+    - exhaustive
+    - gocritic
+    - misspell
+    - unconvert
+    - unparam
+  settings:
+    depguard:
+      rules:
+        backend-errors:
+          files:
+            - "**/store/*.go"
+            - "**/ui/*.go"
+            - "!$test"
+          deny:
+            - pkg: google.golang.org/grpc
+              desc: backend errors reach store and ui through cluster.Translate
+            - pkg: k8s.io/apimachinery/pkg/api/errors
+              desc: backend errors reach store and ui through cluster.Translate
+        presentation-free:
+          files:
+            - "**/kinds/*.go"
+          deny:
+            - pkg: charm.land
+              desc: kinds declare tones and previews; ui renders them
+    exhaustive:
+      default-signifies-exhaustive: false
+formatters:
+  enable:
+    - gofmt
+    - goimports

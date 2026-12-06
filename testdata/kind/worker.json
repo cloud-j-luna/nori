@@ -1,0 +1,163 @@
+{
+  "workers": [
+    {
+      "labels": {
+        "pool": "opencode-workers"
+      },
+      "metadata": {
+        "createTime": "2026-12-04T17:54:12.528542933Z",
+        "name": "404af243-3bd2-4778-a02b-baaff8805d96",
+        "uid": "d284d12b-f3fb-416d-8c48-358ff89ddb5d",
+        "updateTime": "2026-12-05T17:08:54.136980448Z",
+        "version": "24"
+      },
+      "nodeName": "kind-control-plane",
+      "status": {
+        "capacity": {
+          "actors": 1000,
+          "cpuMillicores": "1000",
+          "memoryBytes": "2617245696"
+        },
+        "ips": [
+          "10.244.0.25"
+        ],
+        "issuedEpoch": "1",
+        "observedEpoch": "1",
+        "registeredEpoch": "1",
+        "sandboxClasses": [
+          {
+            "defaultRuntime": {
+              "version": {
+                "attributes": [
+                  {
+                    "key": "architecture",
+                    "value": "arm64"
+                  },
+                  {
+                    "key": "cpu_features",
+                    "value": "b3ffff"
+                  },
+                  {
+                    "key": "sandbox_bundle_hash",
+                    "value": "sha256:4c1a00064c5bc9885a27e352493f76913420073ba2294b2ac95f31a775164410"
+                  }
+                ],
+                "schemaVersion": "v1"
+              }
+            },
+            "restorableRuntimes": [
+              {
+                "version": {
+                  "attributes": [
+                    {
+                      "key": "architecture",
+                      "value": "arm64"
+                    },
+                    {
+                      "key": "cpu_features",
+                      "value": "b3ffff"
+                    },
+                    {
+                      "key": "sandbox_bundle_hash",
+                      "value": "sha256:4905887eb989172731d345e27a02b123bdffff8e3b4c753eaafa7237440d763d"
+                    }
+                  ],
+                  "schemaVersion": "v1"
+                }
+              }
+            ],
+            "sandboxClass": "gvisor"
+          }
+        ],
+        "state": "WORKER_STATE_ACTIVE"
+      },
+      "workerNamespace": "opencode-agents",
+      "workerPod": "opencode-workers-86d57d44bf-7kcvq",
+      "workerPodUid": "404af243-3bd2-4778-a02b-baaff8805d96",
+      "workerPool": "opencode-workers",
+      "workerSpiffeId": "spiffe://cluster.local/ns/opencode-agents/sa/ateworker"
+    },
+    {
+      "labels": {
+        "pool": "opencode-workers"
+      },
+      "metadata": {
+        "createTime": "2026-12-04T17:54:12.526728470Z",
+        "name": "f0cec56d-348e-41ae-8d0d-1a64bf922538",
+        "uid": "ff40ce53-4888-4256-8260-be005131a418",
+        "updateTime": "2026-12-05T16:59:53.379467500Z",
+        "version": "37"
+      },
+      "nodeName": "kind-control-plane",
+      "status": {
+        "allocated": {
+          "actors": 1,
+          "cpuMillicores": "1000",
+          "memoryBytes": "2147483648"
+        },
+        "capacity": {
+          "actors": 1000,
+          "cpuMillicores": "1000",
+          "memoryBytes": "2617245696"
+        },
+        "ips": [
+          "10.244.0.24"
+        ],
+        "issuedEpoch": "1",
+        "observedEpoch": "1",
+        "registeredEpoch": "1",
+        "sandboxClasses": [
+          {
+            "defaultRuntime": {
+              "version": {
+                "attributes": [
+                  {
+                    "key": "architecture",
+                    "value": "arm64"
+                  },
+                  {
+                    "key": "cpu_features",
+                    "value": "b3ffff"
+                  },
+                  {
+                    "key": "sandbox_bundle_hash",
+                    "value": "sha256:4c1a00064c5bc9885a27e352493f76913420073ba2294b2ac95f31a775164410"
+                  }
+                ],
+                "schemaVersion": "v1"
+              }
+            },
+            "restorableRuntimes": [
+              {
+                "version": {
+                  "attributes": [
+                    {
+                      "key": "architecture",
+                      "value": "arm64"
+                    },
+                    {
+                      "key": "cpu_features",
+                      "value": "b3ffff"
+                    },
+                    {
+                      "key": "sandbox_bundle_hash",
+                      "value": "sha256:4905887eb989172731d345e27a02b123bdffff8e3b4c753eaafa7237440d763d"
+                    }
+                  ],
+                  "schemaVersion": "v1"
+                }
+              }
+            ],
+            "sandboxClass": "gvisor"
+          }
+        ],
+        "state": "WORKER_STATE_ACTIVE"
+      },
+      "workerNamespace": "opencode-agents",
+      "workerPod": "opencode-workers-86d57d44bf-x6cz7",
+      "workerPodUid": "f0cec56d-348e-41ae-8d0d-1a64bf922538",
+      "workerPool": "opencode-workers",
+      "workerSpiffeId": "spiffe://cluster.local/ns/opencode-agents/sa/ateworker"
+    }
+  ]
+}

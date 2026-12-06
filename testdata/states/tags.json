@@ -1,0 +1,24 @@
+{
+  "tags": [
+    {
+      "metadata": {"atespace": "opencode-agents", "name": "no-snapshot", "uid": "d0000000-0000-0000-0000-000000000001", "version": "1", "createTime": "2026-12-04T17:00:00Z"},
+      "scope": "TAG_SCOPE_ATESPACE"
+    },
+    {
+      "metadata": {"atespace": "opencode-agents", "name": "pending-upload", "uid": "d0000000-0000-0000-0000-000000000002", "version": "1", "createTime": "2026-12-04T17:00:00Z"},
+      "scope": "TAG_SCOPE_ATESPACE",
+      "status": {"snapshot": {"uuid": "t1", "generation": 1, "fidelity": "SNAPSHOT_FIDELITY_MEMORY", "durableSnapshot": {"state": "SNAPSHOT_STORAGE_STATE_PENDING"}}}
+    },
+    {
+      "metadata": {"atespace": "opencode-agents", "name": "completed-no-uri", "uid": "d0000000-0000-0000-0000-000000000003", "version": "2", "createTime": "2026-12-04T17:00:00Z"},
+      "scope": "TAG_SCOPE_ATESPACE",
+      "status": {"snapshot": {"uuid": "t3", "generation": 1, "fidelity": "SNAPSHOT_FIDELITY_MEMORY", "durableSnapshot": {"state": "SNAPSHOT_STORAGE_STATE_COMPLETED"}}}
+    },
+    {
+      "metadata": {"atespace": "other-space", "name": "deleting", "uid": "d0000000-0000-0000-0000-000000000004", "version": "3", "createTime": "2026-12-04T17:00:00Z", "deleteTime": "2026-12-05T17:59:00Z"},
+      "scope": "TAG_SCOPE_PUBLISHED",
+      "sourceActor": {"atespace": "opencode-agents", "name": "luna"},
+      "status": {"snapshot": {"uuid": "t4", "generation": 1, "fidelity": "SNAPSHOT_FIDELITY_VOLUMES", "durableSnapshot": {"state": "SNAPSHOT_STORAGE_STATE_COMPLETED", "object": {"snapshotUri": "gs://ate-snapshots/t4"}}}}
+    }
+  ]
+}

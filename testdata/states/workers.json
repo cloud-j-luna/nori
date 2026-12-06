@@ -1,0 +1,19 @@
+{
+  "workers": [
+    {
+      "metadata": {"name": "w-draining", "uid": "b0000000-0000-0000-0000-000000000001", "version": "2", "createTime": "2026-12-04T17:00:00Z"},
+      "workerNamespace": "opencode-agents", "workerPool": "opencode-workers", "workerPod": "opencode-workers-86d57d44bf-drain",
+      "status": {"state": "WORKER_STATE_DRAINING", "capacity": {"actors": 1000, "cpuMillicores": "1000", "memoryBytes": "2617245696"}}
+    },
+    {
+      "metadata": {"name": "w-unavailable", "uid": "b0000000-0000-0000-0000-000000000002", "version": "1", "createTime": "2026-12-05T11:59:00Z"},
+      "workerNamespace": "opencode-agents", "workerPool": "opencode-workers", "workerPod": "opencode-workers-86d57d44bf-unav",
+      "status": {"state": "WORKER_STATE_UNAVAILABLE"}
+    },
+    {
+      "metadata": {"name": "w-future", "uid": "b0000000-0000-0000-0000-000000000003", "version": "1", "createTime": "2026-12-04T17:00:00Z"},
+      "workerNamespace": "opencode-agents", "workerPool": "opencode-workers", "workerPod": "opencode-workers-86d57d44bf-futr",
+      "status": {"state": 9}
+    }
+  ]
+}
