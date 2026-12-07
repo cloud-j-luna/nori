@@ -1,0 +1,4 @@
+rules:
+  # actionlint rejects the $/ self-repository syntax, so local actions keep ./.
+  self-repository:
+    disable: true

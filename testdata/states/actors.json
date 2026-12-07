@@ -1,0 +1,38 @@
+{
+  "actors": [
+    {
+      "metadata": {"atespace": "opencode-agents", "name": "crashed", "uid": "a0000000-0000-0000-0000-000000000001", "version": "3", "createTime": "2026-12-04T17:00:00Z"},
+      "actorTemplate": {"atespace": "opencode-agents", "name": "opencode-agent"},
+      "status": {
+        "state": "ACTOR_STATE_CRASHED",
+        "crash": {"message": "sandbox exited with code 137", "crashTime": "2026-12-05T10:00:00Z"}
+      }
+    },
+    {
+      "metadata": {"atespace": "opencode-agents", "name": "resuming", "uid": "a0000000-0000-0000-0000-000000000002", "version": "4", "createTime": "2026-12-04T17:00:00Z"},
+      "actorTemplate": {"atespace": "opencode-agents", "name": "opencode-agent"},
+      "status": {"state": "ACTOR_STATE_RESUMING"}
+    },
+    {
+      "metadata": {"atespace": "opencode-agents", "name": "deleting", "uid": "a0000000-0000-0000-0000-000000000003", "version": "5", "createTime": "2026-12-04T17:00:00Z", "deleteTime": "2026-12-05T11:00:00Z"},
+      "actorTemplate": {"atespace": "opencode-agents", "name": "opencode-agent"},
+      "status": {"state": "ACTOR_STATE_RUNNING"}
+    },
+    {
+      "metadata": {"atespace": "other", "name": "cross-space", "uid": "a0000000-0000-0000-0000-000000000004", "version": "1", "createTime": "2026-12-04T17:00:00Z"},
+      "actorTemplate": {"atespace": "opencode-agents", "name": "opencode-agent-v2"},
+      "status": {
+        "state": "ACTOR_STATE_SUSPENDED",
+        "snapshots": [
+          {"uuid": "s1", "generation": 1, "fidelity": "SNAPSHOT_FIDELITY_ROOTFS", "durableSnapshot": {"state": "SNAPSHOT_STORAGE_STATE_COMPLETED"}},
+          {"uuid": "s2", "generation": 2, "fidelity": "SNAPSHOT_FIDELITY_MEMORY", "durableSnapshot": {"state": "SNAPSHOT_STORAGE_STATE_PENDING"}}
+        ]
+      }
+    },
+    {
+      "metadata": {"atespace": "opencode-agents", "name": "future-state", "uid": "a0000000-0000-0000-0000-000000000005", "version": "1", "createTime": "2026-12-04T17:00:00Z"},
+      "actorTemplate": {"atespace": "opencode-agents", "name": "opencode-agent"},
+      "status": {"state": 9}
+    }
+  ]
+}

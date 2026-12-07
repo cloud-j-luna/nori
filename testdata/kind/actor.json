@@ -1,0 +1,385 @@
+{
+  "actors": [
+    {
+      "actorTemplate": {
+        "atespace": "opencode-agents",
+        "name": "opencode-agent"
+      },
+      "metadata": {
+        "atespace": "opencode-agents",
+        "createTime": "2026-12-04T17:55:37.174738550Z",
+        "name": "luna",
+        "uid": "528471f3-0179-4281-ba64-612f102e2ad2",
+        "updateTime": "2026-12-05T17:38:54.145353106Z",
+        "version": "25"
+      },
+      "status": {
+        "lastAssignedGeneration": 6,
+        "snapshots": [
+          {
+            "actorTemplateUid": "dc5a6c10-317e-4842-88b2-9516280eed1c",
+            "durableSnapshot": {
+              "object": {
+                "snapshotUri": "gs://ate-snapshots/atespaces/opencode-agents/actors/528471f3-0179-4281-ba64-612f102e2ad2/snapshots/dee4205c-81e0-46a7-90a7-591b52b9cb1f"
+              },
+              "state": "SNAPSHOT_STORAGE_STATE_COMPLETED"
+            },
+            "fidelity": "SNAPSHOT_FIDELITY_MEMORY",
+            "generation": 5,
+            "owner": "SNAPSHOT_OWNER_ACTOR",
+            "sandboxRuntime": {
+              "sandboxClass": "gvisor",
+              "version": {
+                "attributes": [
+                  {
+                    "key": "architecture",
+                    "value": "arm64"
+                  },
+                  {
+                    "key": "cpu_features",
+                    "value": "b3ffff"
+                  },
+                  {
+                    "key": "sandbox_bundle_hash",
+                    "value": "sha256:4c1a00064c5bc9885a27e352493f76913420073ba2294b2ac95f31a775164410"
+                  }
+                ],
+                "schemaVersion": "v1"
+              }
+            },
+            "uuid": "dee4205c-81e0-46a7-90a7-591b52b9cb1f"
+          },
+          {
+            "actorTemplateUid": "dc5a6c10-317e-4842-88b2-9516280eed1c",
+            "durableSnapshot": {
+              "object": {
+                "snapshotUri": "gs://ate-snapshots/atespaces/opencode-agents/actors/528471f3-0179-4281-ba64-612f102e2ad2/snapshots/5ea6c39a-b5b1-4a54-ae7a-8ef0d70b89de"
+              },
+              "state": "SNAPSHOT_STORAGE_STATE_COMPLETED"
+            },
+            "fidelity": "SNAPSHOT_FIDELITY_MEMORY",
+            "generation": 6,
+            "owner": "SNAPSHOT_OWNER_ACTOR",
+            "sandboxRuntime": {
+              "sandboxClass": "gvisor",
+              "version": {
+                "attributes": [
+                  {
+                    "key": "architecture",
+                    "value": "arm64"
+                  },
+                  {
+                    "key": "cpu_features",
+                    "value": "b3ffff"
+                  },
+                  {
+                    "key": "sandbox_bundle_hash",
+                    "value": "sha256:4c1a00064c5bc9885a27e352493f76913420073ba2294b2ac95f31a775164410"
+                  }
+                ],
+                "schemaVersion": "v1"
+              }
+            },
+            "uuid": "5ea6c39a-b5b1-4a54-ae7a-8ef0d70b89de"
+          }
+        ],
+        "state": "ACTOR_STATE_SUSPENDED"
+      }
+    },
+    {
+      "actorTemplate": {
+        "atespace": "opencode-agents",
+        "name": "opencode-agent"
+      },
+      "metadata": {
+        "atespace": "opencode-agents",
+        "createTime": "2026-12-04T17:55:37.297853117Z",
+        "name": "mars",
+        "uid": "25da66a3-7dd0-4385-8f8e-eac977fe90b4",
+        "updateTime": "2026-12-05T16:06:27.251592728Z",
+        "version": "11"
+      },
+      "status": {
+        "lastAssignedGeneration": 3,
+        "snapshots": [
+          {
+            "actorTemplateUid": "dc5a6c10-317e-4842-88b2-9516280eed1c",
+            "durableSnapshot": {
+              "object": {
+                "snapshotUri": "gs://ate-snapshots/atespaces/opencode-agents/tags/421acfd3-eb4e-4557-a7a4-34005e6f830e"
+              },
+              "state": "SNAPSHOT_STORAGE_STATE_COMPLETED"
+            },
+            "fidelity": "SNAPSHOT_FIDELITY_MEMORY",
+            "generation": 1,
+            "owner": "SNAPSHOT_OWNER_TAG",
+            "sandboxRuntime": {
+              "sandboxClass": "gvisor",
+              "version": {
+                "attributes": [
+                  {
+                    "key": "architecture",
+                    "value": "arm64"
+                  },
+                  {
+                    "key": "cpu_features",
+                    "value": "b3ffff"
+                  },
+                  {
+                    "key": "sandbox_bundle_hash",
+                    "value": "sha256:4c1a00064c5bc9885a27e352493f76913420073ba2294b2ac95f31a775164410"
+                  }
+                ],
+                "schemaVersion": "v1"
+              }
+            },
+            "uuid": "421acfd3-eb4e-4557-a7a4-34005e6f830e"
+          },
+          {
+            "actorTemplateUid": "dc5a6c10-317e-4842-88b2-9516280eed1c",
+            "durableSnapshot": {
+              "object": {
+                "snapshotUri": "gs://ate-snapshots/atespaces/opencode-agents/actors/25da66a3-7dd0-4385-8f8e-eac977fe90b4/snapshots/8beca1e0-5b17-4b24-b613-644f6341ac70"
+              },
+              "state": "SNAPSHOT_STORAGE_STATE_COMPLETED"
+            },
+            "fidelity": "SNAPSHOT_FIDELITY_MEMORY",
+            "generation": 3,
+            "owner": "SNAPSHOT_OWNER_ACTOR",
+            "sandboxRuntime": {
+              "sandboxClass": "gvisor",
+              "version": {
+                "attributes": [
+                  {
+                    "key": "architecture",
+                    "value": "arm64"
+                  },
+                  {
+                    "key": "cpu_features",
+                    "value": "b3ffff"
+                  },
+                  {
+                    "key": "sandbox_bundle_hash",
+                    "value": "sha256:4c1a00064c5bc9885a27e352493f76913420073ba2294b2ac95f31a775164410"
+                  }
+                ],
+                "schemaVersion": "v1"
+              }
+            },
+            "uuid": "8beca1e0-5b17-4b24-b613-644f6341ac70"
+          }
+        ],
+        "state": "ACTOR_STATE_SUSPENDED"
+      }
+    },
+    {
+      "actorTemplate": {
+        "atespace": "opencode-agents",
+        "name": "opencode-agent"
+      },
+      "metadata": {
+        "atespace": "opencode-agents",
+        "createTime": "2026-12-04T17:55:37.418691803Z",
+        "name": "orion",
+        "uid": "d6009f66-31e0-400e-aa79-bef3144d3c01",
+        "updateTime": "2026-12-05T16:06:27.284145510Z",
+        "version": "11"
+      },
+      "status": {
+        "lastAssignedGeneration": 3,
+        "snapshots": [
+          {
+            "actorTemplateUid": "dc5a6c10-317e-4842-88b2-9516280eed1c",
+            "durableSnapshot": {
+              "object": {
+                "snapshotUri": "gs://ate-snapshots/atespaces/opencode-agents/tags/421acfd3-eb4e-4557-a7a4-34005e6f830e"
+              },
+              "state": "SNAPSHOT_STORAGE_STATE_COMPLETED"
+            },
+            "fidelity": "SNAPSHOT_FIDELITY_MEMORY",
+            "generation": 1,
+            "owner": "SNAPSHOT_OWNER_TAG",
+            "sandboxRuntime": {
+              "sandboxClass": "gvisor",
+              "version": {
+                "attributes": [
+                  {
+                    "key": "architecture",
+                    "value": "arm64"
+                  },
+                  {
+                    "key": "cpu_features",
+                    "value": "b3ffff"
+                  },
+                  {
+                    "key": "sandbox_bundle_hash",
+                    "value": "sha256:4c1a00064c5bc9885a27e352493f76913420073ba2294b2ac95f31a775164410"
+                  }
+                ],
+                "schemaVersion": "v1"
+              }
+            },
+            "uuid": "421acfd3-eb4e-4557-a7a4-34005e6f830e"
+          },
+          {
+            "actorTemplateUid": "dc5a6c10-317e-4842-88b2-9516280eed1c",
+            "durableSnapshot": {
+              "object": {
+                "snapshotUri": "gs://ate-snapshots/atespaces/opencode-agents/actors/d6009f66-31e0-400e-aa79-bef3144d3c01/snapshots/23c6dc91-2436-49d3-a262-91054aa6ea9e"
+              },
+              "state": "SNAPSHOT_STORAGE_STATE_COMPLETED"
+            },
+            "fidelity": "SNAPSHOT_FIDELITY_MEMORY",
+            "generation": 3,
+            "owner": "SNAPSHOT_OWNER_ACTOR",
+            "sandboxRuntime": {
+              "sandboxClass": "gvisor",
+              "version": {
+                "attributes": [
+                  {
+                    "key": "architecture",
+                    "value": "arm64"
+                  },
+                  {
+                    "key": "cpu_features",
+                    "value": "b3ffff"
+                  },
+                  {
+                    "key": "sandbox_bundle_hash",
+                    "value": "sha256:4c1a00064c5bc9885a27e352493f76913420073ba2294b2ac95f31a775164410"
+                  }
+                ],
+                "schemaVersion": "v1"
+              }
+            },
+            "uuid": "23c6dc91-2436-49d3-a262-91054aa6ea9e"
+          }
+        ],
+        "state": "ACTOR_STATE_SUSPENDED"
+      }
+    },
+    {
+      "actorTemplate": {
+        "atespace": "opencode-agents",
+        "name": "opencode-server"
+      },
+      "metadata": {
+        "atespace": "opencode-agents",
+        "createTime": "2026-12-04T18:16:55.859804849Z",
+        "name": "atlas",
+        "uid": "64fa5030-a4bb-4bf8-8e8c-ff93721c3441",
+        "updateTime": "2026-12-05T16:59:53.570613762Z",
+        "version": "30"
+      },
+      "status": {
+        "assignedNode": "kind-control-plane",
+        "lastAssignedGeneration": 6,
+        "snapshots": [
+          {
+            "actorTemplateUid": "0fbd164b-48e4-4e36-96a6-ec4b69e9e040",
+            "durableSnapshot": {
+              "object": {
+                "snapshotUri": "gs://ate-snapshots/atespaces/opencode-agents/actors/64fa5030-a4bb-4bf8-8e8c-ff93721c3441/snapshots/6597b03a-fc79-4339-8dfc-132b7a4b0469"
+              },
+              "state": "SNAPSHOT_STORAGE_STATE_COMPLETED"
+            },
+            "fidelity": "SNAPSHOT_FIDELITY_MEMORY",
+            "generation": 5,
+            "owner": "SNAPSHOT_OWNER_ACTOR",
+            "sandboxRuntime": {
+              "sandboxClass": "gvisor",
+              "version": {
+                "attributes": [
+                  {
+                    "key": "architecture",
+                    "value": "arm64"
+                  },
+                  {
+                    "key": "cpu_features",
+                    "value": "b3ffff"
+                  },
+                  {
+                    "key": "sandbox_bundle_hash",
+                    "value": "sha256:4c1a00064c5bc9885a27e352493f76913420073ba2294b2ac95f31a775164410"
+                  }
+                ],
+                "schemaVersion": "v1"
+              }
+            },
+            "uuid": "6597b03a-fc79-4339-8dfc-132b7a4b0469"
+          },
+          {
+            "actorTemplateUid": "0fbd164b-48e4-4e36-96a6-ec4b69e9e040",
+            "durableSnapshot": {
+              "object": {
+                "snapshotUri": "gs://ate-snapshots/atespaces/opencode-agents/actors/64fa5030-a4bb-4bf8-8e8c-ff93721c3441/snapshots/b3847ef3-87bc-4bdb-8d42-b47e60488745"
+              },
+              "state": "SNAPSHOT_STORAGE_STATE_COMPLETED"
+            },
+            "fidelity": "SNAPSHOT_FIDELITY_MEMORY",
+            "generation": 6,
+            "locality": "kind-control-plane",
+            "owner": "SNAPSHOT_OWNER_ACTOR",
+            "sandboxRuntime": {
+              "sandboxClass": "gvisor",
+              "version": {
+                "attributes": [
+                  {
+                    "key": "architecture",
+                    "value": "arm64"
+                  },
+                  {
+                    "key": "cpu_features",
+                    "value": "b3ffff"
+                  },
+                  {
+                    "key": "sandbox_bundle_hash",
+                    "value": "sha256:4c1a00064c5bc9885a27e352493f76913420073ba2294b2ac95f31a775164410"
+                  }
+                ],
+                "schemaVersion": "v1"
+              }
+            },
+            "uuid": "b3847ef3-87bc-4bdb-8d42-b47e60488745"
+          }
+        ],
+        "state": "ACTOR_STATE_RUNNING",
+        "workerAssignment": {
+          "nodeName": "kind-control-plane",
+          "sandboxRuntime": {
+            "sandboxClass": "gvisor",
+            "version": {
+              "attributes": [
+                {
+                  "key": "architecture",
+                  "value": "arm64"
+                },
+                {
+                  "key": "cpu_features",
+                  "value": "b3ffff"
+                },
+                {
+                  "key": "sandbox_bundle_hash",
+                  "value": "sha256:4c1a00064c5bc9885a27e352493f76913420073ba2294b2ac95f31a775164410"
+                }
+              ],
+              "schemaVersion": "v1"
+            }
+          },
+          "worker": {
+            "name": "f0cec56d-348e-41ae-8d0d-1a64bf922538"
+          },
+          "workerEpoch": "1",
+          "workerNamespace": "opencode-agents",
+          "workerPod": "opencode-workers-86d57d44bf-x6cz7",
+          "workerPodIps": [
+            "10.244.0.24"
+          ],
+          "workerPodUid": "f0cec56d-348e-41ae-8d0d-1a64bf922538",
+          "workerPool": "opencode-workers",
+          "workerSpiffeId": "spiffe://cluster.local/ns/opencode-agents/sa/ateworker"
+        }
+      }
+    }
+  ]
+}

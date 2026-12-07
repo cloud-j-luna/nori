@@ -1,0 +1,29 @@
+{
+  "actorTemplates": [
+    {
+      "metadata": {"atespace": "opencode-agents", "name": "broken", "uid": "c0000000-0000-0000-0000-000000000001", "version": "1", "createTime": "2026-12-04T17:00:00Z"},
+      "status": {"goldenSnapshotStatus": {"errorMessage": "image pull failed: not found"}}
+    },
+    {
+      "metadata": {"atespace": "opencode-agents", "name": "golden-off", "uid": "c0000000-0000-0000-0000-000000000002", "version": "1", "createTime": "2026-12-04T17:00:00Z"},
+      "snapshotConfig": {"goldenSnapshotConfig": {"mode": "GOLDEN_SNAPSHOT_MODE_DISABLED"}}
+    },
+    {
+      "metadata": {"atespace": "opencode-agents", "name": "opencode-agent-v2", "uid": "c0000000-0000-0000-0000-000000000003", "version": "1", "createTime": "2026-12-04T17:00:00Z"},
+      "resources": {"limits": {"cpuMillicores": "500", "memoryBytes": "536870912"}}
+    },
+    {
+      "metadata": {"atespace": "opencode-agents", "name": "golden-unspecified", "uid": "c0000000-0000-0000-0000-000000000004", "version": "2", "createTime": "2026-12-04T17:00:00Z"},
+      "snapshotConfig": {"goldenSnapshotConfig": {"mode": "GOLDEN_SNAPSHOT_MODE_UNSPECIFIED"}},
+      "status": {"goldenSnapshotStatus": {"goldenTag": {"atespace": "opencode-agents", "name": "c0000000-0000-0000-0000-000000000004"}}}
+    },
+    {
+      "metadata": {"atespace": "opencode-agents", "name": "deleting", "uid": "c0000000-0000-0000-0000-000000000005", "version": "4", "createTime": "2026-12-04T17:00:00Z", "deleteTime": "2026-12-05T17:59:00Z"},
+      "status": {"goldenSnapshotStatus": {"errorMessage": "image pull failed: not found"}}
+    },
+    {
+      "metadata": {"atespace": "opencode-agents", "name": "future-mode", "uid": "c0000000-0000-0000-0000-000000000006", "version": "1", "createTime": "2026-12-04T17:00:00Z"},
+      "snapshotConfig": {"goldenSnapshotConfig": {"mode": 9}}
+    }
+  ]
+}

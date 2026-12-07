@@ -1,0 +1,60 @@
+version: 2
+
+project_name: nori
+
+git:
+  ignore_tags:
+    - "*-*"
+
+builds:
+  - id: nori
+    binary: nori
+    env:
+      - CGO_ENABLED=0
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w
+    goos: [linux, darwin, windows]
+    goarch: [amd64, arm64]
+    mod_timestamp: "{{ .CommitTimestamp }}"
+
+archives:
+  - id: nori
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    formats: [tar.gz]
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    builds_info:
+      owner: root
+      group: root
+      mode: 0755
+      mtime: "{{ .CommitDate }}"
+    files:
+      - src: LICENSE
+        info: &file_info
+          owner: root
+          group: root
+          mode: 0644
+          mtime: "{{ .CommitDate }}"
+      - src: README.md
+        info: *file_info
+
+checksum:
+  name_template: checksums.txt
+  algorithm: sha512
+
+sboms:
+  - artifacts: archive
+
+changelog:
+  use: github-native
+
+release:
+  github:
+    owner: cloud-j-luna
+    name: nori
+  draft: true
+  replace_existing_draft: true
+  prerelease: auto

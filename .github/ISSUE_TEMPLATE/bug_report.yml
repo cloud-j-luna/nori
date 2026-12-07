@@ -1,0 +1,39 @@
+name: Bug report
+description: nori shows something wrong, crashes, or misbehaves.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what nori did instead. A screen capture helps.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Run nori --context ...
+        2. Press ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: nori version
+      description: The output of `nori --version`.
+    validations:
+      required: true
+  - type: input
+    id: substrate
+    attributes:
+      label: Substrate version
+      placeholder: v1.0.1
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: OS and terminal
+      placeholder: macOS 26, Ghostty 1.2

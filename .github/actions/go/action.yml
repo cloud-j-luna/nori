@@ -1,0 +1,47 @@
+name: Set up Go
+description: Installs the go.mod toolchain and restores the job's Go caches that main saved.
+
+inputs:
+  cache:
+    description: Restore the module, build, and lint caches.
+    default: "true"
+
+outputs:
+  cache-key:
+    description: The key to save the caches under.
+    value: ${{ steps.key.outputs.key }}
+  cache-hit:
+    description: Whether the exact key was restored.
+    value: ${{ steps.restore.outputs.cache-hit }}
+  cache-paths:
+    description: The cached directories.
+    value: ${{ steps.key.outputs.paths }}
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+      with:
+        go-version-file: go.mod
+        cache: false
+
+    - id: key
+      shell: bash
+      env:
+        KEY: go-${{ runner.os }}-${{ github.job }}-${{ hashFiles('go.sum', 'tools/*/go.sum') }}
+      run: |
+        {
+          echo "key=$KEY"
+          echo "paths<<EOF"
+          go env GOMODCACHE GOCACHE
+          echo "$HOME/.cache/golangci-lint"
+          echo "EOF"
+        } >>"$GITHUB_OUTPUT"
+
+    - id: restore
+      if: inputs.cache == 'true'
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ${{ steps.key.outputs.paths }}
+        key: ${{ steps.key.outputs.key }}
+        restore-keys: go-${{ runner.os }}-${{ github.job }}-

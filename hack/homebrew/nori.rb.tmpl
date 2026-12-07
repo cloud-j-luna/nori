@@ -1,0 +1,43 @@
+# Rendered by nori's release workflow from hack/homebrew/nori.rb.tmpl. DO NOT EDIT.
+cask "nori" do
+  version "@VERSION@"
+
+  on_macos do
+    on_arm do
+      sha256 "@SHA256_DARWIN_ARM64@"
+      url "https://github.com/cloud-j-luna/nori/releases/download/@TAG@/nori_#{version}_darwin_arm64.tar.gz"
+    end
+    on_intel do
+      sha256 "@SHA256_DARWIN_AMD64@"
+      url "https://github.com/cloud-j-luna/nori/releases/download/@TAG@/nori_#{version}_darwin_amd64.tar.gz"
+    end
+  end
+  on_linux do
+    on_arm do
+      sha256 "@SHA256_LINUX_ARM64@"
+      url "https://github.com/cloud-j-luna/nori/releases/download/@TAG@/nori_#{version}_linux_arm64.tar.gz"
+    end
+    on_intel do
+      sha256 "@SHA256_LINUX_AMD64@"
+      url "https://github.com/cloud-j-luna/nori/releases/download/@TAG@/nori_#{version}_linux_amd64.tar.gz"
+    end
+  end
+
+  name "nori"
+  desc "A terminal UI for Agent Substrate"
+  homepage "https://github.com/cloud-j-luna/nori"
+
+  livecheck do
+    skip "Auto-generated on release."
+  end
+
+  binary "nori"
+
+  postflight_steps do
+    on_macos do
+      run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{staged_path}}/nori"]
+    end
+  end
+
+  zap :not_required
+end

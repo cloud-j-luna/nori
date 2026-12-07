@@ -1,0 +1,183 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: release
+    permissions:
+      contents: write
+      checks: read
+      actions: read
+      id-token: write
+      attestations: write
+      artifact-metadata: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Require the tag to be on main with ci-ok green from ci.yml
+        run: |
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main ||
+            { echo "::error::$TAG ($GITHUB_SHA) is not on main"; exit 1; }
+          hack/require-ci-ok.sh "$GITHUB_REPOSITORY" "$GITHUB_SHA"
+
+      - uses: ./.github/actions/go
+        with:
+          cache: "false"
+
+      - uses: anchore/sbom-action/download-syft@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+
+      - name: Build a draft release
+        uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
+        with:
+          distribution: goreleaser
+          version: v2.20.5
+          args: release --clean
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GORELEASER_CURRENT_TAG: ${{ github.ref_name }}
+
+      - name: Attest build provenance
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-checksums: dist/checksums.txt
+
+      - name: Split the checksums per archive
+        id: archives
+        run: |
+          prefix="nori_${TAG#v}"
+          sums="$RUNNER_TEMP/sums"
+          mkdir -p "$sums"
+          for target in linux_amd64 linux_arm64 darwin_amd64 darwin_arm64 windows_amd64 windows_arm64; do
+            ext=tar.gz
+            [[ $target == windows_* ]] && ext=zip
+            awk -v name="${prefix}_${target}.${ext}" '$2 == name' dist/checksums.txt >"$sums/$target"
+            [[ -s $sums/$target ]] || { echo "::error::checksums.txt has no ${prefix}_${target}.${ext}"; exit 1; }
+          done
+          {
+            echo "prefix=dist/$prefix"
+            echo "sums=$sums"
+          } >>"$GITHUB_OUTPUT"
+
+      - name: Attest the linux amd64 SBOM
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-checksums: ${{ steps.archives.outputs.sums }}/linux_amd64
+          sbom-path: ${{ steps.archives.outputs.prefix }}_linux_amd64.tar.gz.sbom.json
+      - name: Attest the linux arm64 SBOM
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-checksums: ${{ steps.archives.outputs.sums }}/linux_arm64
+          sbom-path: ${{ steps.archives.outputs.prefix }}_linux_arm64.tar.gz.sbom.json
+      - name: Attest the darwin amd64 SBOM
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-checksums: ${{ steps.archives.outputs.sums }}/darwin_amd64
+          sbom-path: ${{ steps.archives.outputs.prefix }}_darwin_amd64.tar.gz.sbom.json
+      - name: Attest the darwin arm64 SBOM
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-checksums: ${{ steps.archives.outputs.sums }}/darwin_arm64
+          sbom-path: ${{ steps.archives.outputs.prefix }}_darwin_arm64.tar.gz.sbom.json
+      - name: Attest the windows amd64 SBOM
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-checksums: ${{ steps.archives.outputs.sums }}/windows_amd64
+          sbom-path: ${{ steps.archives.outputs.prefix }}_windows_amd64.zip.sbom.json
+      - name: Attest the windows arm64 SBOM
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-checksums: ${{ steps.archives.outputs.sums }}/windows_arm64
+          sbom-path: ${{ steps.archives.outputs.prefix }}_windows_arm64.zip.sbom.json
+
+      - name: Publish the release
+        run: gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false
+
+  tap:
+    needs: release
+    if: ${{ !contains(github.ref_name, '-') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: release
+    permissions:
+      contents: read
+      attestations: read
+    env:
+      TAG: ${{ github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        with:
+          egress-policy: block
+          disable-telemetry: "true"
+          disable-sudo-and-containers: "true"
+          allowed-endpoints: >
+            api.github.com:443
+            release-assets.githubusercontent.com:443
+            tmaproduction.blob.core.windows.net:443
+            tuf-repo-cdn.sigstore.dev:443
+            tuf-repo.github.com:443
+            github.com:22
+
+      - name: Download the published archives and verify their attestations
+        run: |
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/release" \
+            --pattern "nori_${TAG#v}_darwin_*.tar.gz" --pattern "nori_${TAG#v}_linux_*.tar.gz"
+          for archive in "$RUNNER_TEMP/release"/*.tar.gz; do
+            gh attestation verify "$archive" --repo cloud-j-luna/nori --digest-alg sha512 \
+              --signer-workflow cloud-j-luna/nori/.github/workflows/release.yml \
+              --source-ref "refs/tags/$TAG" --deny-self-hosted-runners
+          done
+
+      - name: Fetch the cask template at the tagged commit
+        run: |
+          mkdir -p "$RUNNER_TEMP/homebrew"
+          for f in nori.rb.tmpl render-cask.sh; do
+            gh api -H "Accept: application/vnd.github.raw" \
+              "repos/$GITHUB_REPOSITORY/contents/hack/homebrew/$f?ref=$GITHUB_SHA" >"$RUNNER_TEMP/homebrew/$f"
+          done
+          chmod +x "$RUNNER_TEMP/homebrew/render-cask.sh"
+
+      - name: Render the cask and push it to the tap
+        env:
+          TAP_DEPLOY_KEY: ${{ secrets.TAP_DEPLOY_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          echo "github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl" >~/.ssh/known_hosts
+          eval "$(ssh-agent -s)"
+          ssh-add - <<<"$TAP_DEPLOY_KEY"
+          git clone --depth 1 git@github.com:cloud-j-luna/homebrew-tap.git tap
+          mkdir -p tap/Casks
+          "$RUNNER_TEMP/homebrew/render-cask.sh" "$TAG" "${TAG#v}" "$RUNNER_TEMP/release" tap/Casks/nori.rb >"$RUNNER_TEMP/nori.rb"
+          cp "$RUNNER_TEMP/nori.rb" tap/Casks/nori.rb
+          cd tap
+          git add Casks/nori.rb
+          if git diff --cached --quiet; then
+            echo "the tap already has nori $TAG"
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" \
+            -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "nori $TAG"
+          git push origin HEAD
